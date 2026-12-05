@@ -4,13 +4,13 @@ on:
 
 jobs:
   WP_POT_Generator:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@v3
     - name: Wordpress POT Generation
       shell: bash
       run: |
-        THEME_ROOT="/home/runner/work/cocoon/cocoon"
+        THEME_ROOT="$GITHUB_WORKSPACE"
         SAVE_FULL_PATH="$THEME_ROOT/$SAVE_DIR/$DOMAIN.pot"
 
         # Download WP CLI
